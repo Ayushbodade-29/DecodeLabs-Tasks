@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Agriculture – Nagpur District</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6M8 14v6M12 16v6"/></symbol>
+      <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.200-.6-2.300-1.900-3-4.200 2.800-.5 4.400 0 5.500.8z"/><path d="M14.100 6a7 7 0 0 0-1.100 4c1.900-.1 3.300-.6 4.300-1.400 1-1 1.600-2.300 1.700-4.600-2.700.1-4 1-4.900 2z"/></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 8h8M7 13h12M7 18h5"/></symbol>
+      <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 4v10.5a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.900-3-5.500S12.500 5 12 2.500C11.500 5 10 7.400 8 9c-2 1.600-3 3.500-3 6a7 7 0 0 0 7 7z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ico"><use href="#i-leaf"/></svg></span>
+      <div class="brand-text">
+        <h1>Smart Agriculture</h1>
+        <span class="district">Nagpur District</span>
+      </div>
+    </div>
+    <span class="badge">Demo data only</span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="profile"><svg class="ico"><use href="#i-user"/></svg><span class="nav-full">Profile Setup</span><span class="nav-short">Profile</span></button>
+      <button class="nav-btn" data-tab="weather"><svg class="ico"><use href="#i-rain"/></svg><span class="nav-full">Weather &amp; Risk Dashboard</span><span class="nav-short">Weather</span></button>
+      <button class="nav-btn" data-tab="crops"><svg class="ico"><use href="#i-sprout"/></svg><span class="nav-full">Crop Suitability</span><span class="nav-short">Crops</span></button>
+      <button class="nav-btn" data-tab="compare"><svg class="ico"><use href="#i-compare"/></svg><span class="nav-full">Compare Crops</span><span class="nav-short">Compare</span></button>
+      <div class="side-note"><strong>Demo mode</strong><span>All figures on screen are sample data, not live readings.</span></div>
+    </nav>
+
+    <main>
+      <!-- TAB 1 -->
+      <section id="profile" class="tab active" aria-labelledby="h-profile">
+        <div class="page-head"><span class="hero-icon"><svg class="ico"><use href="#i-leaf"/></svg></span><h2 id="h-profile">Profile Setup</h2><p>Tell us about your farm so crop suggestions fit your soil and water.</p></div>
+        <form id="profile-form" class="card form-card" novalidate>
+          <div class="form-head"><h3>Tell us about your farm</h3><span>All fields required</span></div>
+          <div class="form-grid">
+            <div class="field span2">
+              <label for="name">Farmer Name</label>
+              <input id="name" type="text" autocomplete="name" placeholder="e.g. Ramesh Patil">
+              <small class="error" id="err-name"></small>
+            </div>
+            <div class="field">
+              <label for="tehsil">Tehsil</label>
+              <select id="tehsil"><option value="">Select tehsil</option></select>
+              <small class="error" id="err-tehsil"></small>
+            </div>
+            <div class="field">
+              <label for="area">Land Area (acres)</label>
+              <input id="area" type="number" min="0.1" max="1000" step="0.1" placeholder="e.g. 5">
+              <small class="error" id="err-area"></small>
+            </div>
+            <div class="field">
+              <label for="soil">Soil Type</label>
+              <select id="soil"><option value="">Select soil type</option></select>
+              <small class="error" id="err-soil"></small>
+            </div>
+            <div class="field">
+              <label for="water">Water Availability</label>
+              <select id="water"><option value="">Select availability</option></select>
+              <small class="error" id="err-water"></small>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Save Profile</button>
+            <p id="profile-status" class="status" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 2 -->
+      <section id="weather" class="tab" aria-labelledby="h-weather">
+        <div class="page-head"><h2 id="h-weather">Weather &amp; Risk Dashboard</h2><p>Sample values for demonstration, not live weather.</p></div>
+
+        <div class="grid3">
+          <div class="card metric"><span class="metric-icon"><svg class="ico"><use href="#i-temp"/></svg></span><span class="label">Current Temperature</span><strong id="m-temp">–</strong></div>
+          <div class="card metric"><span class="metric-icon"><svg class="ico"><use href="#i-rain"/></svg></span><span class="label">7-Day Rainfall</span><strong id="m-rain">–</strong></div>
+          <div class="card metric"><span class="metric-icon"><svg class="ico"><use href="#i-drop"/></svg></span><span class="label">Humidity</span><strong id="m-hum">–</strong></div>
+        </div>
+
+        <div class="bento">
+        <div class="card sim">
+          <div class="sim-head"><h3>Scenario simulation</h3><p>Move the sliders to see how risks and the forecast respond.</p></div>
+          <div class="sim-grid">
+            <div class="slider-row">
+              <label for="temp-slider">Temperature Change <output id="temp-val">0°C</output></label>
+              <input id="temp-slider" type="range" min="-5" max="5" step="1" value="0">
+              <div class="ticks"><span>−5°C</span><span>0</span><span>+5°C</span></div>
+            </div>
+            <div class="slider-row">
+              <label for="rain-slider">Rainfall Change <output id="rain-val">0%</output></label>
+              <input id="rain-slider" type="range" min="-50" max="50" step="5" value="0">
+              <div class="ticks"><span>−50%</span><span>0</span><span>+50%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="risks">
+          <div class="card risk" id="risk-drought"><span class="label">Drought Risk</span><strong>–</strong><span class="hint">Driven by 7-day rainfall</span></div>
+          <div class="card risk" id="risk-heat"><span class="label">Heat Risk</span><strong>–</strong><span class="hint">Driven by temperature</span></div>
+          <div class="card risk" id="risk-rain"><span class="label">Excess Rain Risk</span><strong>–</strong><span class="hint">Driven by 7-day rainfall</span></div>
+        </div>
+        </div>
+
+        <div class="charts">
+          <div class="card">
+            <h3>14-Day Weather Forecast</h3>
+            <p class="chart-sub">Sample data. Temperature in °C, rainfall in mm.</p>
+            <div class="chart-box"><canvas id="forecast-chart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3>Historical Weather Comparison</h3>
+            <p class="chart-sub">Monthly rainfall, long-term average vs this season (sample).</p>
+            <div class="chart-box"><canvas id="history-chart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3 -->
+      <section id="crops" class="tab" aria-labelledby="h-crops">
+        <div class="page-head"><h2 id="h-crops">Crop Suitability</h2><p id="crops-note"></p></div>
+        <div id="crop-list" class="crop-list"></div>
+      </section>
+
+      <!-- TAB 4 -->
+      <section id="compare" class="tab" aria-labelledby="h-compare">
+        <div class="page-head"><h2 id="h-compare">Compare Crops</h2><p>Pick two or three crops to compare side by side.</p></div>
+        <fieldset class="card">
+          <legend>Select 2–3 crops</legend>
+          <div id="crop-checks" class="checks"></div>
+        </fieldset>
+        <p id="compare-msg" class="callout" role="status"></p>
+        <div id="compare-result" hidden>
+          <div class="card table-wrap">
+            <table>
+              <thead><tr><th>Crop Name</th><th>Sowing Window</th><th>Growing Duration</th><th>Water Requirement</th><th>Ideal Temperature</th></tr></thead>
+              <tbody id="compare-body"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Growing duration (days)</h3>
+            <p class="chart-sub">Nagpur Orange shows one fruiting cycle; trees take about 3–4 years to mature. Sample data.</p>
+            <div class="chart-box"><canvas id="compare-chart"></canvas></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
